@@ -2,7 +2,9 @@
 
 An Omarchy 4.5+ bar widget that shows which AI CLI agents are working and which are waiting for permission. Waiting agents display a count badge.
 
-![Agent Status in the bar](docs/images/bar-widget.png)
+![Agent Status in the real Omarchy tab and bar](docs/images/live-tab-ui-crop.png)
+
+This preview was captured from the running Omarchy desktop, including the real tab strip and bar. [View the full live UI capture](docs/images/live-tab-ui.png).
 
 The widget runs inside the existing `omarchy-shell` process. It does not start Quickshell, contact a network service, or read credentials. The only data file it reads is `~/.local/state/agent-status/index.json`.
 
