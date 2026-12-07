@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "abullah.agent-status",
+  "name": "Agent Status",
+  "version": "1.0.0",
+  "author": "abullah",
+  "description": "Shows a logo for each AI CLI agent that is working or waiting for permission, with a count badge on permission prompts",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Agent Status",
+    "description": "Per-agent logos with a waiting-count badge, fed by agent hooks via agent-status",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

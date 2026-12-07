@@ -1,0 +1,82 @@
+#!/bin/bash
+
+# agent-status <agent> <working|waiting|done> [title]
+#
+# Tiny state channel for AI CLI agents running in terminals. Agent hooks call
+# this; the omarchy bar widget abullah.agent-status reads the resulting
+# index.json and shows each agent's logo while it is active. Inside tmux the
+# script also folds a per-pane badge into the window title (via the
+# @agentbadge pane option and set-titles-string), so the Hyprland group bar
+# shows agent logos + permission counts after the terminal name.
+#
+#   working - agent is busy (logo shown, no count)
+#   waiting - agent asked for permission/input (logo + count badge)
+#   done    - agent finished (logo hidden)
+
+set -euo pipefail
+
+AGENT="${1:-}"
+STATE="${2:-}"
+TITLE="${3:-}"
+PANE="${TMUX_PANE:-}"
+
+[[ $AGENT =~ ^[a-zA-Z0-9_-]+$ ]] || exit 0
+case "$STATE" in working|waiting|done) ;; *) exit 0 ;; esac
+
+DIR="${XDG_STATE_HOME:-$HOME/.local/state}/agent-status"
+mkdir -p "$DIR"
+FILE="$DIR/$AGENT.json"
+NOW=$(date +%s)
+
+PENDING=0
+if [[ -f $FILE ]]; then
+  PENDING=$(jq -r '.pending // 0' "$FILE" 2>/dev/null || echo 0)
+fi
+if [[ $STATE == "waiting" ]]; then
+  PENDING=$((PENDING + 1))
+else
+  PENDING=0
+fi
+
+jq -n \
+  --arg agent "$AGENT" \
+  --arg status "$STATE" \
+  --argjson pending "$PENDING" \
+  --arg title "$TITLE" \
+  --argjson updated "$NOW" \
+  --arg pane "$PANE" \
+  '{agent: $agent, status: $status, pending: $pending, title: $title, updated: $updated, pane: $pane}' \
+  > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+
+# Rebuild the combined index the bar widget watches. index.json is excluded
+# so it cannot feed back into itself.
+shopt -s nullglob
+files=()
+for f in "$DIR"/*.json; do
+  [[ $(basename "$f") == "index.json" ]] || files+=("$f")
+done
+if ((${#files[@]})); then
+  jq -s '{agents: .}' "${files[@]}" > "$DIR/index.json.tmp" \
+    && mv "$DIR/index.json.tmp" "$DIR/index.json"
+else
+  printf '{"agents": []}\n' > "$DIR/index.json"
+fi
+
+# Inside tmux, fold this pane's active agents into the window title through
+# the @agentbadge pane option; set-titles-string appends it to "#h:#W".
+if [[ -n $PANE ]] && command -v tmux >/dev/null 2>&1; then
+  badge=$(jq -r --arg p "$PANE" '
+    [.agents[]? | select(.pane == $p and (.status == "working" or .status == "waiting"))]
+    | map(
+        (if .agent == "codex" then "🤖"
+         elif .agent == "claude" then "🟠"
+         elif .agent == "gemini" then "🔷"
+         elif .agent == "devin" then "🧠"
+         elif .agent == "opencode" then "📦"
+         else "⚙️" end)
+        + (if .status == "waiting" then "❗" + ((.pending // 1) | tostring) else "" end)
+      )
+    | join(" ")
+  ' "$DIR/index.json" 2>/dev/null || true)
+  tmux set-option -p -t "$PANE" @agentbadge "$badge" 2>/dev/null || true
+fi
