@@ -24,8 +24,8 @@ BarWidget {
   function refresh() {
     if (!stateFile.text()) { agents = []; return }
     try {
-      var data = JSON.parse(stateFile.text())
-      var now = Date.now() / 1000
+      const data = JSON.parse(stateFile.text())
+      const now = Date.now() / 1000
       agents = (data.agents || []).filter(function(a) {
         if (!a || !/^[A-Za-z0-9_-]{1,32}$/.test(String(a.agent || ""))) return false
         if (a.status !== "working" && a.status !== "waiting") return false

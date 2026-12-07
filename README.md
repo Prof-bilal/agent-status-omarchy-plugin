@@ -20,7 +20,7 @@ The plugin has no runtime network dependency and no privileged operations.
 Clone this repository, install the hook helper, then copy the plugin into the Omarchy plugin directory:
 
 ```bash
-git clone https://github.com/<your-account>/agent-status-omarchy-plugin.git
+git clone https://github.com/Prof-bilal/agent-status-omarchy-plugin.git
 cd agent-status-omarchy-plugin
 install -Dm755 bin/agent-status "$HOME/.local/bin/agent-status"
 install -d "$HOME/.config/omarchy/plugins/abullah.agent-status"
