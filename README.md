@@ -49,6 +49,8 @@ Use a stable agent name matching one of the bundled logos (`claude`, `codex`, `c
 
 Configure the hook events provided by each CLI. For example, call `agent-status codex waiting` before requesting permission and `agent-status codex working` after permission is granted. The helper validates input, writes atomically, and rebuilds the index with `jq`.
 
+Command Code supports lifecycle hooks and can use `command-code` as the agent name. Freebuff is supported by the widget and helper, but its current CLI does not expose the same lifecycle-hook contract; wrap a launch or local integration with `agent-status freebuff working` and `agent-status freebuff done` when you need live status for it.
+
 ## How it works
 
 1. An AI CLI hook invokes `agent-status`.
