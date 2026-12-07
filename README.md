@@ -45,7 +45,7 @@ agent-status <agent> waiting
 agent-status <agent> done
 ```
 
-Use a stable agent name matching one of the bundled logos (`claude`, `codex`, `copilot`, `cursor`, `devin`, `gemini`, `grok`, `kimi`, `opencode`, `qwen`, or `vibe`). Unknown names are still safe and render their first letter.
+Use a stable agent name matching one of the bundled logos (`claude`, `codex`, `copilot`, `cursor`, `devin`, `gemini`, `grok`, `kimi`, `opencode`, `qwen`, `vibe`, `freebuff`, `command-code`, or `commandcode`). Other installed agents such as Pi, OMP, KiloCode, Muse, Hermes, DeepSeek, Ollama, OpenRouter, Z.ai, and local agents are also accepted; if they do not have a dedicated logo, the widget safely renders their first letter.
 
 Configure the hook events provided by each CLI. For example, call `agent-status codex waiting` before requesting permission and `agent-status codex working` after permission is granted. The helper validates input, writes atomically, and rebuilds the index with `jq`.
 

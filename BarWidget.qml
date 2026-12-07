@@ -38,6 +38,11 @@ BarWidget {
     }
   }
 
+  function assetAgent(agent) {
+    var aliases = { commandcode: "command-code", gemini: "gemini", agy: "gemini", freebuff: "freebuff" }
+    return aliases[agent] || agent
+  }
+
   readonly property int iconSize: Math.round(Style.bar.iconSize * 1.15)
   readonly property int badgeSize: Math.round(iconSize * 0.62)
 
@@ -85,8 +90,8 @@ BarWidget {
 
         // Pick the surface-appropriate mark, then fall back to the other variant.
         property var candidates: [
-          Qt.resolvedUrl("assets/" + agent + (root.lightSurface ? "-light.svg" : ".svg")),
-          Qt.resolvedUrl("assets/" + agent + (root.lightSurface ? ".svg" : "-light.svg"))
+          Qt.resolvedUrl("assets/" + root.assetAgent(agent) + (root.lightSurface ? "-light.svg" : ".svg")),
+          Qt.resolvedUrl("assets/" + root.assetAgent(agent) + (root.lightSurface ? ".svg" : "-light.svg"))
         ]
         property int candidateIndex: 0
 
