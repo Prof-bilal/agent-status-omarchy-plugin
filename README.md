@@ -19,16 +19,13 @@ The plugin has no runtime network dependency and no privileged operations.
 
 ## Install from a checkout
 
-Clone this repository, install the hook helper, then copy the plugin into the Omarchy plugin directory:
+Install the public repository through Omarchy, then install the hook helper:
 
 ```bash
-git clone https://github.com/Prof-bilal/agent-status-omarchy-plugin.git
-cd agent-status-omarchy-plugin
-install -Dm755 bin/agent-status "$HOME/.local/bin/agent-status"
-install -d "$HOME/.config/omarchy/plugins/abullah.agent-status"
-cp -a BarWidget.qml manifest.json assets README.md LICENSE \
-  "$HOME/.config/omarchy/plugins/abullah.agent-status/"
-omarchy plugin validate "$HOME/.config/omarchy/plugins/abullah.agent-status"
+omarchy plugin add https://github.com/Prof-bilal/agent-status-omarchy-plugin
+PLUGIN_DIR="$HOME/.config/omarchy/plugins/abullah.agent-status"
+install -Dm755 "$PLUGIN_DIR/bin/agent-status" "$HOME/.local/bin/agent-status"
+omarchy plugin validate "$PLUGIN_DIR"
 omarchy plugin enable abullah.agent-status right
 omarchy-shell shell rescanPlugins
 ```
