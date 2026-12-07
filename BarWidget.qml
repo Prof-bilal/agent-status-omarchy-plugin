@@ -15,7 +15,8 @@ BarWidget {
 
   // Entries older than this are treated as stale (agent crashed or hooks
   // stopped firing) and hidden.
-  readonly property int staleAfterSec: 45 * 60
+  // Hooks refresh this while an agent is active; hide abandoned records promptly.
+  readonly property int staleAfterSec: 10 * 60
 
   property var agents: []
 
