@@ -4,6 +4,7 @@
   "name": "Agent Status",
   "version": "1.0.0",
   "author": "abullah",
+  "license": "MIT",
   "description": "Shows a logo for each AI CLI agent that is working or waiting for permission, with a count badge on permission prompts",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
